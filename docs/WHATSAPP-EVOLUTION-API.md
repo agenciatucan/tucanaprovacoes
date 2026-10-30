@@ -21,10 +21,10 @@ for necessário. Nenhum segredo real (chaves, senhas) fica neste arquivo — só
 | Instância (VM) | `evolution-api` |
 | Região/zona | `us-central1-a` (dentro das regiões elegíveis ao Always Free) |
 | Tipo de máquina | `e2-micro` (grátis para sempre, sem trial) |
-| IP externo | `34.9.209.108` |
+| IP externo | `136.65.26.222` |
 | Pasta do projeto na VM | `~/evolution-api/` (`docker-compose.yml` + `.env`) |
 | Instância Evolution (canal) | `portal-tucan` (modo **Baileys** — conexão via QR code) |
-| Manager | `http://34.9.209.108:8080/manager` |
+| Manager | `http://136.65.26.222:8080/manager` |
 
 **Onde estão os segredos reais** (não estão neste arquivo nem no Git):
 - `AUTHENTICATION_API_KEY` e a senha do Postgres → arquivo `~/evolution-api/.env` **dentro da própria VM**
@@ -50,10 +50,22 @@ a instância como `close`/`disconnected`.
    sudo docker-compose ps
    ```
 3. Se não estiverem `Up`, suba de novo: `sudo docker-compose up -d`
-4. Acesse `http://34.9.209.108:8080/manager`, faça login com a `AUTHENTICATION_API_KEY` (está no `.env` da VM)
+4. Acesse `http://136.65.26.222:8080/manager`, faça login com a `AUTHENTICATION_API_KEY` (está no `.env` da VM)
 5. Abra a instância `portal-tucan` → gere um novo QR code
 6. No celular da Tucan: WhatsApp → Aparelhos conectados → Conectar um aparelho → escaneie
 7. Não é necessário mudar nada na Vercel — a URL, a key e o nome da instância continuam os mesmos
+   (**exceto se o IP externo mudou**, ver abaixo)
+
+## Runbook — VM fora do ar / IP mudou
+
+Sintoma: nem ping nem SSH respondem no IP antigo. O IP externo da VM é **efêmero**: quando a VM é parada,
+reiniciada ou redefinida, o Google pode trocar o IP. Aconteceu em 30/10/2026 (`34.9.209.108` → `136.65.26.222`).
+
+1. Console → Compute Engine → Instâncias de VM → confira se `evolution-api` está com status verde (se não, Iniciar)
+2. Anote o **IP externo** da coluna da tabela
+3. Se mudou: atualize `EVOLUTION_API_URL` na Vercel (Production + Preview) e no `.env.local`, e faça **Redeploy**
+4. Atualize o IP neste arquivo
+5. Para não acontecer de novo: VPC network → Endereços IP → promover o IP efêmero a **estático**
 
 ## Runbook — recriar a VM do zero (se a atual for perdida)
 
