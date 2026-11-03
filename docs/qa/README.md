@@ -48,6 +48,7 @@ aprovação de planejamento. Requer usuários e banco de teste.
 
 - A aba mostrava o globo padrão. Adicionados `src/app/icon.png` (512px, tucano em fundo branco arredondado — visível em abas escuras) e `src/app/apple-icon.png` (180px), gerados a partir de `public/assets/tucano.png`. O Next.js injeta os `<link rel="icon">` sozinho; o proxy já ignora `.png`.
 - Checagem: type-check OK, lint 0 erros, build OK (rotas `/icon.png` e `/apple-icon.png` geradas). E2E não rodado: dev server em :3000 estava desligado.
+- Publicado: commit `ac4dc34` (main), deploy na Vercel; `/icon.png` responde 200 e os `<link rel="icon">` aparecem no HTML; Playwright 50/50 contra produção.
 
 ### 2026-10-30 — Site lento para carregar
 
