@@ -44,6 +44,11 @@ aprovação de planejamento. Requer usuários e banco de teste.
 
 ## Histórico
 
+### 2026-11-03 — Ícone da aba do navegador (favicon)
+
+- A aba mostrava o globo padrão. Adicionados `src/app/icon.png` (512px, tucano em fundo branco arredondado — visível em abas escuras) e `src/app/apple-icon.png` (180px), gerados a partir de `public/assets/tucano.png`. O Next.js injeta os `<link rel="icon">` sozinho; o proxy já ignora `.png`.
+- Checagem: type-check OK, lint 0 erros, build OK (rotas `/icon.png` e `/apple-icon.png` geradas). E2E não rodado: dev server em :3000 estava desligado.
+
 ### 2026-10-30 — Site lento para carregar
 
 - Causa: cada navegação logada fazia ~8 idas e voltas ao Supabase **em série** antes de buscar os dados da tela: proxy (`getUser` + papel), layout (`getUser` + perfil + `getUser` de novo em `getUnreadCount`) e página (`getUser` + perfil). Não havia `loading.tsx`, então o clique parecia travado até o servidor terminar.
