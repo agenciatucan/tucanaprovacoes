@@ -55,6 +55,7 @@ aprovação de planejamento. Requer usuários e banco de teste.
   Next). `/recuperar-senha` era estática (sem nonce possível); passa a dinâmica via
   `src/app/(public)/recuperar-senha/layout.tsx`.
 - Checagem: type-check OK, lint 0 erros (77 warnings), build OK, E2E 50/50 contra `next start` local.
+- Publicado: commit `a870d1a` (main), deploy na Vercel; scripts com nonce em produção; Playwright 50/50 contra produção.
 
 ### 2026-11-03 — Ícone da aba do navegador (favicon)
 
