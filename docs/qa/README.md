@@ -44,6 +44,18 @@ aprovação de planejamento. Requer usuários e banco de teste.
 
 ## Histórico
 
+### 2026-12-30 — Portal não carregava (CSP bloqueando o JavaScript)
+
+- Sintoma: páginas abriam (HTTP 200) mas travavam; E2E em produção 46/50 — console com
+  "violates the following Content Security Policy directive" para todos os chunks do Next.
+- Causa: em produção os `<script>` saíam **sem** `nonce`. O proxy só colocava a CSP no header da
+  resposta; o Next extrai o nonce da CSP do **request**. No `next start` local funcionava, na
+  Vercel deixou de funcionar (código igual ao deploy de 03/11, que passou 50/50).
+- Correção: `src/proxy.ts` coloca a CSP também nos headers do request (forma documentada pelo
+  Next). `/recuperar-senha` era estática (sem nonce possível); passa a dinâmica via
+  `src/app/(public)/recuperar-senha/layout.tsx`.
+- Checagem: type-check OK, lint 0 erros (77 warnings), build OK, E2E 50/50 contra `next start` local.
+
 ### 2026-11-03 — Ícone da aba do navegador (favicon)
 
 - A aba mostrava o globo padrão. Adicionados `src/app/icon.png` (512px, tucano em fundo branco arredondado — visível em abas escuras) e `src/app/apple-icon.png` (180px), gerados a partir de `public/assets/tucano.png`. O Next.js injeta os `<link rel="icon">` sozinho; o proxy já ignora `.png`.

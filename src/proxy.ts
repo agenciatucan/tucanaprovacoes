@@ -52,11 +52,17 @@ export async function proxy(request: NextRequest) {
     ? Buffer.from(crypto.randomUUID()).toString('base64')
     : undefined;
 
+  const csp = nonce ? buildCsp(nonce) : undefined;
   const requestHeaders = new Headers(request.headers);
-  if (nonce) requestHeaders.set('x-nonce', nonce);
+  if (nonce && csp) {
+    requestHeaders.set('x-nonce', nonce);
+    // O Next extrai o nonce da CSP do REQUEST para aplicá-lo aos <script>. Sem isto, na
+    // Vercel os scripts saem sem nonce, a CSP bloqueia todo o JS e a página não carrega.
+    requestHeaders.set('Content-Security-Policy', csp);
+  }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-  if (nonce) response.headers.set('Content-Security-Policy', buildCsp(nonce));
+  if (csp) response.headers.set('Content-Security-Policy', csp);
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
